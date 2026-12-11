@@ -1,0 +1,24 @@
+# ==========================================
+# MaterialListo - Archivos que NO se suben a GitHub
+# ==========================================
+
+# Entorno virtual: cada persona crea el suyo con requirements.txt
+venv/
+
+# Archivos temporales que genera Python
+__pycache__/
+*.pyc
+
+# Variables secretas (clave de la app): NUNCA se publican
+.env
+
+# Base de datos local: se genera al ejecutar la app
+instance/
+*.db
+
+# Archivos generados por la app (se recrean con los datos de prueba)
+app/static/uploads/
+app/static/cuadernillos/
+
+# Configuración personal del editor
+.vscode/
