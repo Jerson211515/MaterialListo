@@ -32,6 +32,8 @@ class Config:
     SESSION_COOKIE_HTTPONLY = True
     # Las cookies no se envían en peticiones desde otros sitios (refuerza CSRF)
     SESSION_COOKIE_SAMESITE = "Lax"
+    # Mensajes de validación de formularios en español (traducciones de WTForms)
+    WTF_I18N_ENABLED = False
 
     # --- Base de datos ---
     # SQLite: un solo archivo, no requiere instalar un servidor de base de datos
