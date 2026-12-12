@@ -1,0 +1,73 @@
+/* ==========================================================
+   MaterialListo - Estilos propios
+   Identidad: "pizarra y lápiz" (verde pizarra + amarillo lápiz
+   sobre fondo papel). Fuentes del sistema: cero descargas extra,
+   la página carga rápido incluso con mala señal.
+   ========================================================== */
+:root {
+  --pizarra: #1f4d3a;
+  --pizarra-oscuro: #163a2b;
+  --lapiz: #f2b632;
+  --lapiz-oscuro: #d99c17;
+  --papel: #faf7f0;
+  --tinta: #22302a;
+  --borde: #e6e0d2;
+}
+
+body { background: var(--papel); color: var(--tinta); }
+a { color: var(--pizarra); }
+a:hover { color: var(--pizarra-oscuro); }
+
+/* Barra superior */
+.barra { background: var(--pizarra); }
+.marca { font-weight: 700; letter-spacing: .3px; }
+.marca span { color: var(--lapiz); }
+
+/* Botones de la marca */
+.btn-pizarra { background: var(--pizarra); color: #fff; border: none; }
+.btn-pizarra:hover, .btn-pizarra:focus { background: var(--pizarra-oscuro); color: #fff; }
+.btn-lapiz { background: var(--lapiz); color: #1d1d1d; border: none; }
+.btn-lapiz:hover, .btn-lapiz:focus { background: var(--lapiz-oscuro); color: #1d1d1d; }
+.text-pizarra { color: var(--pizarra); }
+
+/* Tarjetas tipo "hoja" */
+.tarjeta { border: 1px solid var(--borde); border-radius: 14px; background: #fff; box-shadow: 0 1px 2px rgba(0,0,0,.04); }
+
+/* Portada del catálogo */
+.portada { background: #fff; border: 1px solid var(--borde); border-left: 6px solid var(--lapiz); border-radius: 14px; padding: 1.75rem; }
+.chip { background: #eef4f0; color: var(--pizarra); border-radius: 999px; padding: .3rem .75rem; }
+.pasos li { display: flex; align-items: center; gap: .75rem; padding: .45rem 0; font-weight: 600; }
+.pasos li span { width: 2rem; height: 2rem; border-radius: 50%; background: var(--pizarra); color: #fff; display: inline-flex; align-items: center; justify-content: center; flex-shrink: 0; }
+
+/* Tarjetas de sesiones */
+.sesion-card { transition: transform .15s ease, box-shadow .15s ease; }
+.sesion-card:hover { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(31,77,58,.12); }
+.etiqueta-area { background: var(--pizarra); }
+
+/* Materiales seleccionables */
+.material { cursor: pointer; transition: border-color .15s ease, background .15s ease; }
+.material:hover { border-color: var(--lapiz); }
+.material.elegido { border-color: var(--pizarra); background: #f1f7f3; }
+.material .form-check-input { width: 1.4rem; height: 1.4rem; flex-shrink: 0; }
+.material .form-check-input:checked { background-color: var(--pizarra); border-color: var(--pizarra); }
+
+/* Colores por tipo de material */
+.tipo { font-weight: 600; }
+.tipo-juego { background: #fde7c4; color: #8a5300; }
+.tipo-colorear { background: #fbd9e1; color: #8c2741; }
+.tipo-completar { background: #d9ecfb; color: #1b5a8c; }
+.tipo-sopa_letras { background: #e4dcf8; color: #4b2f8f; }
+.tipo-imagen { background: #d8f0df; color: #1e6b3a; }
+.tipo-otro { background: #e9ecef; color: #495057; }
+
+/* Resumen del cuadernillo: queda fijo al hacer scroll en pantallas grandes */
+@media (min-width: 992px) { .resumen { position: sticky; top: 1rem; } }
+.resumen { border-top: 5px solid var(--lapiz); }
+
+/* Métricas del panel */
+.metrica i { font-size: 1.4rem; color: var(--pizarra); }
+.metrica .valor { font-size: 1.8rem; font-weight: 700; line-height: 1.1; }
+
+.guia-recomendada { border: 2px solid #198754; }
+
+.pie { background: #fff; border-top: 1px solid var(--borde); color: #6c757d; }

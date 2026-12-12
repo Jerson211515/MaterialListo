@@ -1,0 +1,21 @@
+{% extends "base.html" %}
+{% from "_macros.html" import campo %}
+{% block titulo %}Ingresar{% endblock %}
+{% block contenido %}
+<div class="row justify-content-center">
+  <div class="col-md-6 col-lg-5">
+    <div class="card tarjeta p-4">
+      <h1 class="h4 mb-1"><i class="bi bi-door-open"></i> Ingresar</h1>
+      <p class="text-muted small">Inicia sesión para armar tus cuadernillos.</p>
+      <form method="post" novalidate>
+        {{ form.hidden_tag() }}
+        {{ campo(form.correo) }}
+        {{ campo(form.password) }}
+        {{ campo(form.recordar) }}
+        {{ form.enviar(class="btn btn-pizarra w-100") }}
+      </form>
+      <p class="small text-center mt-3 mb-0">¿No tienes cuenta? <a href="{{ url_for('auth.registro') }}">Créala aquí</a></p>
+    </div>
+  </div>
+</div>
+{% endblock %}

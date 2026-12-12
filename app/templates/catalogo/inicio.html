@@ -1,0 +1,85 @@
+{% extends "base.html" %}
+{% block titulo %}Catálogo{% endblock %}
+{% block contenido %}
+
+{# ---------- Presentación ---------- #}
+<section class="portada mb-4">
+  <div class="row align-items-center g-4">
+    <div class="col-lg-7">
+      <h1 class="display-6 fw-bold">Material de ayuda listo para imprimir</h1>
+      <p class="lead mb-3">Elige una sesión, marca los juegos, fichas y láminas que vas a usar, y descárgalos en <strong>un solo PDF</strong>. Ábrelo sin internet y pásalo a tu laptop con el cable del celular.</p>
+      <div class="d-flex flex-wrap gap-2 small">
+        <span class="chip"><i class="bi bi-file-earmark-pdf"></i> Un solo archivo</span>
+        <span class="chip"><i class="bi bi-wifi-off"></i> Funciona sin internet</span>
+        <span class="chip"><i class="bi bi-printer"></i> Pensado para blanco y negro</span>
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <ol class="pasos list-unstyled mb-0">
+        <li><span>1</span> Elige la sesión</li>
+        <li><span>2</span> Marca los materiales</li>
+        <li><span>3</span> Descarga tu cuadernillo</li>
+        <li><span>4</span> <a href="{{ url_for('catalogo.guia') }}">Pásalo a tu laptop e imprime</a></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+{# ---------- Filtros ---------- #}
+<form class="card tarjeta p-3 mb-4" method="get" role="search">
+  <div class="row g-2 align-items-end">
+    <div class="col-md-4">
+      <label class="form-label small fw-semibold" for="q">Buscar</label>
+      <input class="form-control" id="q" name="q" value="{{ filtros.q }}" placeholder="Ej. sumas, plantas, agua...">
+    </div>
+    <div class="col-6 col-md-3">
+      <label class="form-label small fw-semibold" for="area">Área</label>
+      <select class="form-select" id="area" name="area">
+        <option value="">Todas</option>
+        {% for a in areas %}<option value="{{ a }}" {% if a == filtros.area %}selected{% endif %}>{{ a }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="col-6 col-md-2">
+      <label class="form-label small fw-semibold" for="grado">Grado</label>
+      <select class="form-select" id="grado" name="grado">
+        <option value="">Todos</option>
+        {% for g in grados %}<option value="{{ g }}" {% if g == filtros.grado %}selected{% endif %}>{{ g }}</option>{% endfor %}
+      </select>
+    </div>
+    <div class="col-md-2">
+      <div class="form-check mt-md-4">
+        <input class="form-check-input" type="checkbox" name="multigrado" value="1" id="multigrado" {% if filtros.multigrado %}checked{% endif %}>
+        <label class="form-check-label small" for="multigrado">Solo multigrado</label>
+      </div>
+    </div>
+    <div class="col-md-1 d-grid">
+      <button class="btn btn-pizarra" type="submit" aria-label="Filtrar"><i class="bi bi-search"></i></button>
+    </div>
+  </div>
+</form>
+
+{# ---------- Resultados ---------- #}
+<p class="text-muted small mb-2">{{ sesiones|length }} sesión(es) encontrada(s)</p>
+<div class="row g-3">
+  {% for s in sesiones %}
+  <div class="col-sm-6 col-lg-4">
+    <a class="card tarjeta sesion-card h-100 text-decoration-none" href="{{ url_for('catalogo.ver_sesion', sesion_id=s.id) }}">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-start mb-2">
+          <span class="badge etiqueta-area">{{ s.area }}</span>
+          <span class="small text-muted">{{ s.grado }}</span>
+        </div>
+        <h2 class="h6 fw-bold text-dark">{{ s.titulo }}</h2>
+        <p class="small text-muted mb-2">{{ s.proposito|truncate(110) }}</p>
+      </div>
+      <div class="card-footer bg-transparent small d-flex justify-content-between">
+        <span><i class="bi bi-puzzle"></i> {{ s.materiales|length }} materiales</span>
+        {% if s.apto_multigrado %}<span class="text-success"><i class="bi bi-people"></i> Multigrado</span>{% endif %}
+      </div>
+    </a>
+  </div>
+  {% else %}
+  <div class="col-12"><div class="alert alert-light border">No hay sesiones con esos filtros. Prueba con otra búsqueda.</div></div>
+  {% endfor %}
+</div>
+{% endblock %}

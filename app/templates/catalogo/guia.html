@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block titulo %}Pasar el cuadernillo a la laptop{% endblock %}
+{% block contenido %}
+<h1 class="h3 fw-bold">Del celular a la laptop, sin internet</h1>
+<p class="lead">Tu cuadernillo es un archivo PDF que queda guardado en la carpeta <strong>Descargas</strong> de tu celular. Elige la forma que te resulte más fácil:</p>
+
+<div class="row g-3">
+  <div class="col-md-6">
+    <div class="card tarjeta h-100 p-3 guia-recomendada">
+      <span class="badge bg-success mb-2 align-self-start">Recomendada</span>
+      <h2 class="h5"><i class="bi bi-usb-symbol"></i> 1. Con el cable del cargador</h2>
+      <ol class="small mb-0">
+        <li>Conecta el celular a la laptop con el cable USB.</li>
+        <li>En el celular aparece un aviso: tócalo y elige <strong>"Transferir archivos"</strong>.</li>
+        <li>En la laptop abre <strong>Explorador de archivos → tu celular → Download (Descargas)</strong>.</li>
+        <li>Copia el archivo <em>Cuadernillo_...pdf</em> al Escritorio.</li>
+        <li>Ábrelo y presiona <strong>Ctrl + P</strong> para imprimir.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card tarjeta h-100 p-3">
+      <h2 class="h5"><i class="bi bi-bluetooth"></i> 2. Por Bluetooth</h2>
+      <ol class="small mb-0">
+        <li>En la laptop: <strong>Configuración → Bluetooth → Enviar o recibir archivos → Recibir archivos</strong>.</li>
+        <li>En el celular: abre <strong>Descargas</strong>, mantén presionado el PDF y elige <strong>Compartir → Bluetooth</strong>.</li>
+        <li>Selecciona el nombre de tu laptop y acepta.</li>
+        <li>Es más lento que el cable, pero para un cuadernillo de pocas páginas basta.</li>
+      </ol>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card tarjeta h-100 p-3">
+      <h2 class="h5"><i class="bi bi-share"></i> 3. Quick Share (Android y Windows)</h2>
+      <p class="small mb-0">Si instalaste Quick Share en tu laptop <strong>cuando tenías internet</strong>, luego puedes enviar el PDF sin conexión: en el celular toca <strong>Compartir → Quick Share</strong> y elige tu laptop.</p>
+    </div>
+  </div>
+  <div class="col-md-6">
+    <div class="card tarjeta h-100 p-3">
+      <h2 class="h5"><i class="bi bi-device-ssd"></i> 4. Con una USB y adaptador OTG</h2>
+      <p class="small mb-0">Conecta una memoria USB al celular con un adaptador OTG, copia el PDF y luego conéctala a la laptop.</p>
+    </div>
+  </div>
+</div>
+
+<div class="alert alert-warning mt-4 small"><i class="bi bi-lightbulb"></i> <strong>Consejo para ahorrar:</strong> en la ventana de impresión elige <strong>"Blanco y negro"</strong> y, si tu impresora lo permite, <strong>"Imprimir en ambas caras"</strong>.</div>
+{% endblock %}

@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% from "_macros.html" import campo %}
+{% block titulo %}{{ 'Editar' if sesion else 'Nueva' }} sesión{% endblock %}
+{% block contenido %}
+<a class="small" href="{{ url_for('admin.panel') }}"><i class="bi bi-arrow-left"></i> Volver al panel</a>
+<h1 class="h3 fw-bold my-3">{{ 'Editar sesión' if sesion else 'Nueva sesión' }}</h1>
+<div class="card tarjeta p-4">
+  <form method="post" enctype="multipart/form-data" novalidate>
+    {{ form.hidden_tag() }}
+    {{ campo(form.titulo) }}
+    <div class="row">
+      <div class="col-md-6">{{ campo(form.area) }}</div>
+      <div class="col-md-6">{{ campo(form.grado) }}</div>
+    </div>
+    {{ campo(form.apto_multigrado) }}
+    {{ campo(form.proposito) }}
+    <div class="row">
+      <div class="col-md-6">{{ campo(form.autor, "Da crédito a quien elaboró la sesión.") }}</div>
+      <div class="col-md-6">{{ campo(form.licencia, "Indica cómo otros pueden usar este recurso.") }}</div>
+    </div>
+    {{ campo(form.archivo, "PDF, máximo 10 MB." ~ (" Si no subes uno nuevo, se mantiene el actual." if sesion and sesion.archivo_pdf else "")) }}
+    {{ form.enviar(class="btn btn-pizarra") }}
+  </form>
+</div>
+{% endblock %}

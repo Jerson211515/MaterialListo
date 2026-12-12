@@ -1,0 +1,25 @@
+{% extends "base.html" %}
+{% from "_macros.html" import campo %}
+{% block titulo %}{{ 'Editar' if material else 'Nuevo' }} material{% endblock %}
+{% block contenido %}
+<a class="small" href="{{ url_for('admin.materiales', sesion_id=sesion.id) }}"><i class="bi bi-arrow-left"></i> Volver a los materiales</a>
+<h1 class="h3 fw-bold mt-3 mb-1">{{ 'Editar material' if material else 'Nuevo material' }}</h1>
+<p class="text-muted small">Sesión: {{ sesion.titulo }}</p>
+<div class="card tarjeta p-4">
+  <form method="post" enctype="multipart/form-data" novalidate>
+    {{ form.hidden_tag() }}
+    <div class="row">
+      <div class="col-md-8">{{ campo(form.titulo) }}</div>
+      <div class="col-md-4">{{ campo(form.tipo) }}</div>
+    </div>
+    {{ campo(form.descripcion) }}
+    {{ campo(form.blanco_negro) }}
+    <div class="row">
+      <div class="col-md-6">{{ campo(form.autor, "Da crédito a quien elaboró el material.") }}</div>
+      <div class="col-md-6">{{ campo(form.licencia) }}</div>
+    </div>
+    {{ campo(form.archivo, "PDF, máximo 10 MB." ~ (" Si no subes uno nuevo, se mantiene el actual." if material else " Obligatorio.")) }}
+    {{ form.enviar(class="btn btn-pizarra") }}
+  </form>
+</div>
+{% endblock %}
